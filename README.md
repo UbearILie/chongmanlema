@@ -37,7 +37,7 @@
 - **纯本地运行**：不联网、不收集、不上传任何数据。
 
 ### 下载与安装
-1. 前往 [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) 下载最新版本的 `充满了吗.exe`。
+1. 前往 [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) 下载最新版本的 `ChongManLeMa-v1.0.0.exe`（GitHub 附件只支持 ASCII 文件名，下载后可改名为 `充满了吗.exe`，不影响使用）。
 2. 双击即可运行，无需安装、无需管理员权限。
 3. 首次运行默认开启「开机自启动」，可在托盘右键菜单随时关闭。
 
@@ -83,7 +83,7 @@ python app.py          # 直接运行（开发模式不会改开机自启动注�
 - **Private by design**: runs entirely locally — no network requests, no telemetry, no data collected or uploaded.
 
 ### Download & Install
-1. Open [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) and download the latest `充满了吗.exe`.
+1. Open [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) and download the latest `ChongManLeMa-v1.0.0.exe` (GitHub release assets only allow ASCII names; you can rename it to `充满了吗.exe` after downloading — it works the same).
 2. Double-click to run. No installation and no administrator rights required.
 3. “Start with Windows” is enabled on first run by default; toggle it off from the tray menu at any time.
 
@@ -129,7 +129,7 @@ For a new release, bump `version.py` and `version_info.txt` (the version shown i
 - **Privacidad**: funciona totalmente en local; sin conexiones de red, sin telemetría y sin recopilar ni subir datos.
 
 ### Descarga e instalación
-1. Abre [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) y descarga el archivo más reciente `充满了吗.exe`.
+1. Abre [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) y descarga la última versión `ChongManLeMa-v1.0.0.exe` (los adjuntos de GitHub solo admiten nombres ASCII; puedes renombrarlo como `充满了吗.exe` tras descargarlo, funciona igual).
 2. Haz doble clic para ejecutarlo. No requiere instalación ni permisos de administrador.
 3. En el primer inicio se activa «Iniciar con Windows» por defecto; puedes desactivarlo desde el menú de la bandeja.
 
@@ -175,7 +175,7 @@ Para publicar una nueva versión, actualiza `version.py` y `version_info.txt` (l
 - **完全ローカル動作**：通信・データ収集・アップロードは一切行いません。
 
 ### ダウンロードとインストール
-1. [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) ページで最新の `充满了吗.exe` をダウンロードします。
+1. [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) ページで最新の `ChongManLeMa-v1.0.0.exe` をダウンロードします（GitHub のリリース添付は ASCII ファイル名のみ対応のため、ダウンロード後に `充满了吗.exe` へ名前を変更しても同じように動作します）。
 2. ダブルクリックで実行するだけ。インストール不要、管理者権限も不要です。
 3. 初回起動時に「Windows 起動時に自動起動」が有効になります。トレイメニューからいつでもオフにできます。
 
@@ -221,7 +221,7 @@ python app.py          # ソースから実行（開発モードでは自動起�
 - **완전 로컬 실행**: 네트워크 연결, 수집, 업로드가 전혀 없습니다.
 
 ### 다운로드 및 설치
-1. [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) 페이지에서 최신 `充满了吗.exe`를 다운로드합니다.
+1. [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) 페이지에서 최신 `ChongManLeMa-v1.0.0.exe`를 다운로드합니다(GitHub 릴리스 첨부는 ASCII 파일 이름만 지원하므로, 다운로드 후 `充满了吗.exe`로 이름을 바꿔도 동일하게 동작합니다).
 2. 더블클릭하면 바로 실행됩니다. 설치나 관리자 권한이 필요 없습니다.
 3. 첫 실행 시 "Windows 시작 시 자동 실행"이 기본으로 켜지며, 트레이 메뉴에서 언제든 끌 수 있습니다.
 
@@ -267,7 +267,7 @@ python app.py          # 소스에서 실행 (개발 모드에서는 자동 실�
 - **Confidentialité** : fonctionne entièrement en local — aucune requête réseau, aucune télémétrie, aucune donnée collectée ni envoyée.
 
 ### Téléchargement et installation
-1. Ouvrez [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) et téléchargez le dernier `充满了吗.exe`.
+1. Ouvrez [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) et téléchargez le dernier `ChongManLeMa-v1.0.0.exe` (les pièces jointes GitHub n'acceptent que des noms ASCII ; vous pouvez le renommer en `充满了吗.exe` après téléchargement, cela fonctionne à l'identique).
 2. Double-cliquez pour l'exécuter. Aucune installation ni droit administrateur requis.
 3. « Démarrer avec Windows » est activé par défaut au premier lancement ; désactivez-le à tout moment depuis le menu de la zone de notification.
 
