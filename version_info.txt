@@ -2,8 +2,8 @@
 # PyInstaller 版本资源：与 version.py 保持同步（发新版时一起改）
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(1, 0, 0, 0),
-    prodvers=(1, 0, 0, 0),
+    filevers=(1, 1, 0, 0),
+    prodvers=(1, 1, 0, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -19,12 +19,12 @@ VSVersionInfo(
           [
             StringStruct(u'CompanyName', u'UbearILie'),
             StringStruct(u'FileDescription', u'充满了吗 - 蓝牙设备电量任务栏显示与低电量提醒'),
-            StringStruct(u'FileVersion', u'1.0.0.0'),
+            StringStruct(u'FileVersion', u'1.1.0.0'),
             StringStruct(u'InternalName', u'ChongManLeMa'),
             StringStruct(u'LegalCopyright', u'Copyright (C) 2026 UbearILie. MIT License.'),
             StringStruct(u'OriginalFilename', u'充满了吗.exe'),
             StringStruct(u'ProductName', u'充满了吗'),
-            StringStruct(u'ProductVersion', u'1.0.0')
+            StringStruct(u'ProductVersion', u'1.1.0')
           ]
         )
       ]

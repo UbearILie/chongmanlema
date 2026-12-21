@@ -16,6 +16,7 @@ PALETTES = {
         "mid": "#FBBF24",
         "low": "#F87171",
         "unknown": "#9CA3AF",
+        "charge": "#FBBF24",
     },
     "light": {
         "bg": "#F3F3F3",
@@ -27,6 +28,7 @@ PALETTES = {
         "mid": "#B45309",
         "low": "#DC2626",
         "unknown": "#6B7280",
+        "charge": "#D97706",
     },
 }
 
@@ -127,6 +129,32 @@ def draw_device_icon(kind, color, size):
     img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     _shapes(draw, kind, color, big / 100.0)
+    img = img.resize((size, size), Image.LANCZOS)
+    _ICON_CACHE[key] = img
+    return img
+
+
+def draw_bolt(color, size):
+    """充电闪电标记。"""
+    key = ("bolt", color, size)
+    cached = _ICON_CACHE.get(key)
+    if cached is not None:
+        return cached
+    ss = 4
+    big = size * ss
+    img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    s = big / 100.0
+    pts = [
+        (60 * s, 4 * s),
+        (20 * s, 56 * s),
+        (45 * s, 56 * s),
+        (36 * s, 96 * s),
+        (80 * s, 42 * s),
+        (54 * s, 42 * s),
+        (70 * s, 4 * s),
+    ]
+    d.polygon(pts, fill=color)
     img = img.resize((size, size), Image.LANCZOS)
     _ICON_CACHE[key] = img
     return img

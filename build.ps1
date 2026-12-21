@@ -6,5 +6,6 @@ python -m PyInstaller --noconfirm --clean --onefile --windowed --name "充满了
   --hidden-import winsdk.windows.devices.enumeration `
   --hidden-import winsdk.windows.devices.bluetooth `
   --hidden-import winsdk.windows.devices.bluetooth.genericattributeprofile `
+  --hidden-import hid `
   app.py
 Write-Output "输出: $PSScriptRoot\dist\充满了吗.exe"

@@ -186,3 +186,30 @@ Windows 会把蓝牙设备电量写入 PnP 设备属性 `DEVPKEY_Device_BatteryL
 
 - exe 更名为 `充满了吗.exe`（托盘提示、窗口标题、通知标题同步改为「充满了吗」）；开机自启动注册表项名保持 `BtBatteryTray`，新 exe 启动时自动把路径更新为新 exe。
 - 配置与日志目录保持 `%LOCALAPPDATA%\BtBatteryTray\` 不变，升级后保留原设置。
+
+## 10. 充电状态显示（v1.1.0 交付记录）
+
+### 10.1 鼠标（Logitech MX Master 3S）— 可读取真实充电状态
+
+- 标准蓝牙电量服务（0x180F）只有 Battery Level（0x2A19），没有充电标志。
+- 但设备暴露了罗技厂商 HID++ 接口（HID usage page `0xFF43`、usage `0x0202`，路径包含蓝牙地址），
+  通过 `hidapi` 发送 HID++ 20 字节报告（Report ID 0x11，设备索引 0xFF）：
+  1. Root feature `0x0000` function `0x00`：`getFeature(0x1004)` 取得 UNIFIED_BATTERY(0x1004) 的 feature index；
+  2. 该 feature 的 function `0x10`：`get_battery_unified` 返回 `[电量%, 近似档, status_byte, ...]`。
+- status_byte 含义：`0` 放电中、`1/2/4` 充电中（充电中/即将充满/涓流充电）、`3` 已充满、
+  `5/6` 异常（未知）。实测：插线时 95% + status=1；拔线后 100% + status=0，切换可靠。
+- 显示：充电中/已充满时在百分比前绘制 ⚡ 图标（橙色，深浅主题自适应），悬停提示追加
+  「· 充电中」/「· 已充满」，托盘提示追加「充电中」/「已充满」，日志同步记录。
+
+### 10.2 键盘（Kzzi K98 V2）— 暂无法读取充电状态
+
+已排查的途径：
+- 蓝牙 GATT：仅有 `0x2A19` Battery Level，无 Battery Level Status 等充电特征；
+- Windows PnP 设备属性：只有 `DEVPKEY_Device_BatteryLevel`，无充电字段；插线时不会枚举出 USB 设备（纯充电）；
+- 珂芝官方网页驱动（drive.kzzi.com）静态分析：HID 协议实现存在 `battery`/`charge_flag` 字段，但设备型号表只含
+  `0x3554:0xFA09` 等型号，未包含 K98 V2 的 `0x3554:0xFA07`；其 19 字节私有报告通道（usage page 0xFF02 / report 0x13）
+  只用于 2.4G 接收器配对握手，向键盘发送只读查询未得到响应；
+- 官方线下驱动安装包（Inno Setup 6.3 打包）无法用现有工具解包；旧版 KZZIRGB 驱动不含电量/充电逻辑。
+
+结论：Kzzi K98 V2 通过标准蓝牙接口无法可靠获取充电状态，保持仅显示电量百分比；后续如果设备电量自然降到 100% 以下，
+可以再评估「百分比持续上升 → 推测充电中」的启发式方案（满电时无法区分是否插线，可靠性有限）。

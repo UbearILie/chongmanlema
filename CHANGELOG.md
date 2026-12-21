@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v1.1.0 — 2026-12-21
+
+### 中文
+- 新增充电状态显示：支持罗技 HID++ 的蓝牙设备（MX Master 3S 等）在充电或已充满时，电量条中百分比前会显示闪电标记，悬停提示与托盘提示显示「充电中」/「已充满」。
+- 说明：Kzzi K98 V2 等仅通过标准蓝牙电量服务上报百分比的设备没有充电标志，保持只显示电量（已实测官方网页驱动与系统设备属性均无充电字段）。
+
+### English
+- Added charging status: Logitech HID++ Bluetooth devices (e.g. MX Master 3S) now show a bolt icon before the percentage while charging or fully charged, with “Charging” / “Fully charged” in the hover and tray tooltips.
+- Note: devices that only report a standard Bluetooth battery percentage (e.g. Kzzi K98 V2) have no charging flag and still show the percentage only (verified against Windows device properties and the official web driver).
+
 ## v1.0.0 — 2026-12-20
 
 ### 中文

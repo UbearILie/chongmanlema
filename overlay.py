@@ -252,6 +252,8 @@ class BatteryBar:
         gap = int(round(13 * s))
         item_gap = int(round(4 * s))
         icon_sz = int(round(self.ICON_LOGICAL * s))
+        bolt_sz = int(round(11 * s))
+        bolt_gap = int(round(2 * s))
         if self._font is None:
             try:
                 self._font = tkfont.Font(family="Segoe UI", size=-int(round(self.FONT_LOGICAL * s)), weight="bold")
@@ -279,11 +281,24 @@ class BatteryBar:
                 self._images.append(photo)
                 c.create_image(x, h // 2, image=photo, anchor="w")
                 x += icon_sz + item_gap
+                charge_state = dev.get("charge_state")
+                if charge_state in ("charging", "full"):
+                    bolt = icons.draw_bolt(pal["charge"], bolt_sz)
+                    bolt_photo = ImageTk.PhotoImage(bolt)
+                    self._images.append(bolt_photo)
+                    c.create_image(x, h // 2, image=bolt_photo, anchor="w")
+                    x += bolt_sz + bolt_gap
                 label = f'{dev["battery"]}%' if dev["battery"] is not None else "--"
                 c.create_text(x, h // 2, text=label, fill=color, font=self._font, anchor="w")
                 x += self._font.measure(label) + gap
                 type_label = monitor.TYPE_LABELS.get(dev["type"], "蓝牙设备")
-                lines.append(f'{type_label}  {dev["name"]}   {label}')
+                if charge_state == "charging":
+                    suffix = " · 充电中"
+                elif charge_state == "full":
+                    suffix = " · 已充满"
+                else:
+                    suffix = ""
+                lines.append(f'{type_label}  {dev["name"]}   {label}{suffix}')
             x -= gap
         width = x + pad_x
         c.configure(width=width, height=h)

@@ -1,5 +1,6 @@
 pillow>=10
 pystray>=0.19
 winsdk>=1.0.0b10
+hidapi>=0.14
 pywin32>=306
 pyinstaller>=6

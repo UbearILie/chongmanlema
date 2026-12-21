@@ -14,6 +14,7 @@ import ctypes
 import ctypes.wintypes as wt
 import logging
 import re
+import time
 import uuid
 
 from winsdk.windows.devices.enumeration import DeviceInformation, DeviceInformationKind
@@ -304,6 +305,93 @@ async def _gatt_read_many(addrs):
     return values
 
 
+# ---- 充电状态（Logitech HID++） -------------------------------------------
+
+LOGITECH_VID = 0x046D
+LOGITECH_HIDPP_USAGE_PAGE = 0xFF43
+HIDPP_UNIFIED_BATTERY_FEATURE = 0x1004
+
+# 状态字节含义参考 Logitech HID++ UNIFIED_BATTERY (0x1004) 协议定义
+_HIDPP_CHARGE_STATE = {
+    0x00: "discharging",
+    0x01: "charging",   # RECHARGING
+    0x02: "charging",   # ALMOST_FULL
+    0x03: "full",       # FULL
+    0x04: "charging",   # SLOW_RECHARGE
+}
+
+
+def list_logitech_hidpp():
+    """列出所有罗技 HID++ 厂商接口（usage page 0xFF43），返回 [(小写路径, 原始 path)]。"""
+    items = []
+    try:
+        import hid
+
+        for d in hid.enumerate():
+            if d.get("vendor_id") == LOGITECH_VID and d.get("usage_page") == LOGITECH_HIDPP_USAGE_PAGE:
+                path = d.get("path") or b""
+                ps = path.decode("utf-8", "ignore") if isinstance(path, (bytes, bytearray)) else str(path)
+                items.append((ps.lower(), path))
+    except Exception:
+        log.debug("枚举 Logitech HID++ 接口失败", exc_info=True)
+    return items
+
+
+def _hidpp_request(dev, feat_idx, func_byte, params=b"", swid=0x01, wait=0.5):
+    while dev.read(64):
+        pass
+    buf = bytearray(20)
+    buf[0] = 0x11
+    buf[1] = 0xFF
+    buf[2] = feat_idx
+    buf[3] = func_byte
+    buf[4 : 4 + len(params)] = params
+    if dev.write(bytes(buf)) <= 0:
+        return None
+    deadline = time.time() + wait
+    while time.time() < deadline:
+        r = dev.read(64)
+        if r:
+            rb = bytes(r)
+            if len(rb) >= 7 and rb[0] == 0x11 and (rb[3] & 0x0F) == swid:
+                return rb
+        time.sleep(0.01)
+    return None
+
+
+def read_logitech_charge_state(path):
+    """读取罗技设备的充电状态字节。返回 charging / full / discharging / unknown，失败返回 None。"""
+    dev = None
+    try:
+        import hid
+
+        dev = hid.device()
+        dev.open_path(path)
+        dev.set_nonblocking(1)
+        # Root feature 0x0000 function 0x00: getFeature(0x1004)
+        r = _hidpp_request(dev, 0x00, 0x01, b"\x10\x04")
+        if not r:
+            return None
+        feat_idx = r[4]
+        if not feat_idx:
+            return None
+        # Unified Battery function 0x10: get_battery_unified -> [level%, approx, status_byte, ...]
+        r = _hidpp_request(dev, feat_idx, 0x11)
+        if not r:
+            return None
+        status_byte = r[6]
+        return _HIDPP_CHARGE_STATE.get(status_byte, "unknown")
+    except Exception:
+        log.debug("读取 Logitech HID++ 充电状态失败", exc_info=True)
+        return None
+    finally:
+        if dev is not None:
+            try:
+                dev.close()
+            except Exception:
+                pass
+
+
 # ---- 类型识别 -------------------------------------------------------------
 
 _KEYBOARD_WORDS = (
@@ -368,6 +456,13 @@ def fetch_status(thresholds=None, overrides=None):
     pnp = read_pnp_batteries()
     log.info("已连接: %s | PnP电量: %s", connected, pnp)
 
+    logitech_paths = {}
+    if any(d["transport"] == "ble" for d in connected):
+        for path_str, raw_path in list_logitech_hidpp():
+            for d in connected:
+                if d["transport"] == "ble" and d["addr"].lower() in path_str:
+                    logitech_paths.setdefault(d["addr"], raw_path)
+
     need_gatt = [d["addr"] for d in connected if pnp.get(d["addr"]) is None and d["transport"] == "ble"]
     gatt = {}
     if need_gatt:
@@ -385,6 +480,11 @@ def fetch_status(thresholds=None, overrides=None):
             source = "gatt"
         if battery is None:
             source = ""
+        charge_state = None
+        if d["transport"] == "ble" and logitech_paths:
+            path = logitech_paths.get(addr)
+            if path is not None:
+                charge_state = read_logitech_charge_state(path)
         dtype = classify_device(d["name"], overrides)
         devices.append(
             {
@@ -395,6 +495,7 @@ def fetch_status(thresholds=None, overrides=None):
                 "battery": battery,
                 "level": level_of(battery, thresholds),
                 "source": source,
+                "charge_state": charge_state,
             }
         )
     devices.sort(key=lambda x: (TYPE_PRIORITY.get(x["type"], 9), x["name"].lower()))
