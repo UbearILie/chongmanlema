@@ -316,9 +316,33 @@ _HIDPP_CHARGE_STATE = {
     0x00: "discharging",
     0x01: "charging",   # RECHARGING
     0x02: "charging",   # ALMOST_FULL
-    0x03: "full",       # FULL
+    0x03: "full",       # FULL（已充满/不在充电）
     0x04: "charging",   # SLOW_RECHARGE
 }
+
+# 每个设备最近一次（稳定后的）充电显示状态：{addr: {"pending": int, "stable": "charging"|None}}
+_CHARGE_STATE_CACHE = {}
+
+
+def _smooth_charge_state(addr, raw_state):
+    """把原始状态字节转成 UI 显示状态。
+
+    - 只有 charging 连续出现 2 次（约 30 秒间隔）才判定为充电中，避免鼠标唤醒/固件偶发单次
+      返回异常状态造成误报；
+    - discharging / full / unknown 立即清除充电标记；
+    - 单次读取失败（None）保持上一次结果，避免偶发抖动。
+    """
+    c = _CHARGE_STATE_CACHE.setdefault(addr, {"pending": 0, "stable": None})
+    if raw_state is None:
+        return c["stable"]
+    if raw_state == "charging":
+        c["pending"] += 1
+        if c["pending"] >= 2:
+            c["stable"] = "charging"
+    else:
+        c["pending"] = 0
+        c["stable"] = None
+    return c["stable"]
 
 
 def list_logitech_hidpp():
@@ -484,7 +508,8 @@ def fetch_status(thresholds=None, overrides=None):
         if d["transport"] == "ble" and logitech_paths:
             path = logitech_paths.get(addr)
             if path is not None:
-                charge_state = read_logitech_charge_state(path)
+                raw_charge = read_logitech_charge_state(path)
+                charge_state = _smooth_charge_state(addr, raw_charge)
         dtype = classify_device(d["name"], overrides)
         devices.append(
             {

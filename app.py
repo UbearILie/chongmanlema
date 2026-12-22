@@ -167,13 +167,7 @@ class Controller:
                     self.version += 1
                 summary = " | ".join(
                     f'{d["name"]} {d["battery"] if d["battery"] is not None else "--"}%'
-                    + (
-                        " (充电中)"
-                        if d.get("charge_state") == "charging"
-                        else " (已充满)"
-                        if d.get("charge_state") == "full"
-                        else ""
-                    )
+                    + (" (充电中)" if d.get("charge_state") == "charging" else "")
                     for d in devices
                 ) or "无已连接设备"
                 log.info("刷新完成: %s", summary)
@@ -250,8 +244,6 @@ class Controller:
                     val = f'{d["battery"]}%' if d["battery"] is not None else "--"
                     if d.get("charge_state") == "charging":
                         val += " 充电中"
-                    elif d.get("charge_state") == "full":
-                        val += " 已充满"
                     parts.append(f"{label} {val}")
                 tip = f"{prefix} | " + " | ".join(parts)
             self.icon.title = tip[:120]

@@ -31,14 +31,14 @@
 - **设备图标**：自动区分鼠标、键盘、耳机，未知设备使用通用蓝牙图标。
 - **自动发现**：设备连上/断开自动出现/消失；只读取已连接设备，不会主动连接未连接的设备。
 - **低电量提醒**：每台设备可自定义多个警戒值（如 `40,25,10`）；未设置的设备默认在低于 20%、10%、5% 时提醒；同一档只提醒一次，电量回升后重新生效；程序启动时若已低电会补发一次。
-- **充电状态**：支持罗技 HID++ 的蓝牙设备（如 MX Master 3S）在充电或已充满时，百分比前显示 ⚡ 标记，悬停/托盘提示显示「充电中」/「已充满」；仅提供标准电量的设备（如 Kzzi K98 V2）只显示百分比。
+- **充电状态**：支持罗技 HID++ 的蓝牙设备（如 MX Master 3S）在**正在充电**时，百分比前显示 ⚡ 标记，悬停/托盘提示显示「充电中」（连续两次刷新确认后显示，拔线立即消失；充满后不再显示）；仅提供标准电量的设备（如 Kzzi K98 V2）只显示百分比。
 - **提醒卡片**：右下角弹出，置顶不抢焦点，12 秒自动消失，点击关闭；不依赖 Windows 系统通知开关，勿扰模式下也能看到。
 - **托盘菜单**：立即刷新、电量提醒设置、显示/隐藏电量条、显示位置（多显示器）、开机自启动、恢复默认位置、打开日志文件夹、退出。
 - **外观与交互**：自动适配深色/浅色任务栏；鼠标悬停显示完整设备名与电量；电量条可拖动并记住位置；双击立即刷新。
 - **纯本地运行**：不联网、不收集、不上传任何数据。
 
 ### 下载与安装
-1. 前往 [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) 下载最新版本的 `ChongManLeMa-v1.1.0.exe`（GitHub 附件只支持 ASCII 文件名，下载后可改名为 `充满了吗.exe`，不影响使用）。
+1. 前往 [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) 下载最新版本的 `ChongManLeMa-v1.1.1.exe`（GitHub 附件只支持 ASCII 文件名，下载后可改名为 `充满了吗.exe`，不影响使用）。
 2. 双击即可运行，无需安装、无需管理员权限。
 3. 首次运行默认开启「开机自启动」，可在托盘右键菜单随时关闭。
 
@@ -78,14 +78,14 @@ python app.py          # 直接运行（开发模式不会改开机自启动注�
 - **Device icons**: mouse, keyboard and headphones are detected automatically; unknown devices use a generic Bluetooth icon.
 - **Automatic detection**: devices appear/disappear as they connect/disconnect; only connected devices are read, disconnected ones are never woken up.
 - **Low-battery alerts**: set multiple custom thresholds per device (e.g. `40,25,10`); devices without custom thresholds use 20% / 10% / 5% by default. Each threshold fires once and re-arms after charging; if the app starts while a battery is already low, it notifies once.
-- **Charging status**: Logitech HID++ Bluetooth devices (e.g. MX Master 3S) show a ⚡ bolt before the percentage while charging or fully charged, with “Charging” / “Fully charged” in the tooltip and tray tooltip; devices that only expose a standard battery level (e.g. Kzzi K98 V2) show the percentage only.
+- **Charging status**: Logitech HID++ Bluetooth devices (e.g. MX Master 3S) show a ⚡ bolt before the percentage while charging, with “Charging” in the tooltip and tray tooltip (confirmed on two consecutive refreshes; cleared immediately when unplugged; not shown once fully charged); devices that only expose a standard battery level (e.g. Kzzi K98 V2) show the percentage only.
 - **Alert card**: pops up above the taskbar, always on top without stealing focus, auto-dismisses after 12 seconds, click to close; works even if Windows system notifications are turned off or Do Not Disturb is on.
 - **Tray menu**: refresh now, alert settings, show/hide the bar, choose monitor (multi-display), start with Windows, reset position, open log folder, quit.
 - **Look & feel**: adapts to dark/light taskbars; hover for full device names and levels; drag the bar and its position is remembered; double-click to refresh.
 - **Private by design**: runs entirely locally — no network requests, no telemetry, no data collected or uploaded.
 
 ### Download & Install
-1. Open [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) and download the latest `ChongManLeMa-v1.1.0.exe` (GitHub release assets only allow ASCII names; you can rename it to `充满了吗.exe` after downloading — it works the same).
+1. Open [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) and download the latest `ChongManLeMa-v1.1.1.exe` (GitHub release assets only allow ASCII names; you can rename it to `充满了吗.exe` after downloading — it works the same).
 2. Double-click to run. No installation and no administrator rights required.
 3. “Start with Windows” is enabled on first run by default; toggle it off from the tray menu at any time.
 
@@ -125,14 +125,14 @@ For a new release, bump `version.py` and `version_info.txt` (the version shown i
 - **Iconos de dispositivo**: detecta ratón, teclado y auriculares automáticamente; los desconocidos usan un icono Bluetooth genérico.
 - **Detección automática**: los dispositivos aparecen o desaparecen al conectarse o desconectarse; solo se leen los dispositivos conectados, nunca se reactivan los desconectados.
 - **Avisos de batería baja**: define varios umbrales por dispositivo (p. ej. `40,25,10`); los dispositivos sin umbral usan 20 % / 10 % / 5 % por defecto. Cada umbral avisa una sola vez y se rearma al cargar; si la aplicación arranca con la batería ya baja, avisa una vez.
-- **Estado de carga**: los dispositivos Bluetooth Logitech HID++ (p. ej. MX Master 3S) muestran un rayo ⚡ antes del porcentaje al cargar o estar cargados, con «Cargando» / «Carga completa» en la información emergente y en la bandeja; los dispositivos que solo exponen el nivel estándar (p. ej. Kzzi K98 V2) muestran solo el porcentaje.
+- **Estado de carga**: los dispositivos Bluetooth Logitech HID++ (p. ej. MX Master 3S) muestran un rayo ⚡ antes del porcentaje mientras se están cargando, con «Cargando» en la información emergente y en la bandeja (se confirma en dos actualizaciones consecutivas; desaparece al desenchufar; no se muestra al completarse la carga); los dispositivos que solo exponen el nivel estándar (p. ej. Kzzi K98 V2) muestran solo el porcentaje.
 - **Tarjeta de aviso**: aparece sobre la barra de tareas, siempre visible sin robar el foco, se cierra sola a los 12 segundos o con un clic; funciona aunque las notificaciones de Windows estén desactivadas o en modo No molestar.
 - **Menú de la bandeja**: actualizar ahora, ajustes de avisos, mostrar/ocultar la barra, elegir monitor (varias pantallas), inicio con Windows, restablecer posición, abrir carpeta de registros y salir.
 - **Interfaz**: se adapta a barras de tareas claras u oscuras; al pasar el ratón muestra los nombres completos; la barra se puede arrastrar y recuerda su posición; doble clic para actualizar.
 - **Privacidad**: funciona totalmente en local; sin conexiones de red, sin telemetría y sin recopilar ni subir datos.
 
 ### Descarga e instalación
-1. Abre [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) y descarga la última versión `ChongManLeMa-v1.1.0.exe` (los adjuntos de GitHub solo admiten nombres ASCII; puedes renombrarlo como `充满了吗.exe` tras descargarlo, funciona igual).
+1. Abre [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) y descarga la última versión `ChongManLeMa-v1.1.1.exe` (los adjuntos de GitHub solo admiten nombres ASCII; puedes renombrarlo como `充满了吗.exe` tras descargarlo, funciona igual).
 2. Haz doble clic para ejecutarlo. No requiere instalación ni permisos de administrador.
 3. En el primer inicio se activa «Iniciar con Windows» por defecto; puedes desactivarlo desde el menú de la bandeja.
 
@@ -172,14 +172,14 @@ Para publicar una nueva versión, actualiza `version.py` y `version_info.txt` (l
 - **デバイスアイコン**：マウス・キーボード・ヘッドホンを自動判別し、判別できない機器には汎用 Bluetooth アイコンを表示します。
 - **自動検出**：接続・切断に合わせて自動で表示／非表示。接続済みのデバイスのみ読み取り、未接続のデバイスには接続しに行きません。
 - **低残量リマインダー**：デバイスごとに複数のしきい値を設定可能（例：`40,25,10`）。未設定のデバイスはデフォルトで 20％／10％／5％ を下回った際に通知します。同じしきい値は一度だけ通知し、充電で残量が戻ると再度有効になります。起動時にすでにしきい値を下回っていれば一度通知します。
-- **充電状態**：Logitech HID++ 対応の Bluetooth デバイス（MX Master 3S など）は充電中／充電完了時に残量の前に ⚡ マークを表示し、ツールチップとトレイのヒントに「充電中」／「充電完了」と表示します。標準の残量のみを公開するデバイス（Kzzi K98 V2 など）は残量のみ表示します。
+- **充電状態**：Logitech HID++ 対応の Bluetooth デバイス（MX Master 3S など）は充電中に残量の前に ⚡ マークを表示し、ツールチップとトレイのヒントに「充電中」と表示します（2 回連続の更新で確認後に表示、ケーブルを抜くと即消去、充電完了後は表示しません）。標準の残量のみを公開するデバイス（Kzzi K98 V2 など）は残量のみ表示します。
 - **通知カード**：タスクバー上部に表示され、フォーカスを奪わず、12 秒で自動的に消え、クリックでも閉じられます。Windows の通知がオフでも表示されます。
 - **トレイメニュー**：今すぐ更新、残量リマインダー設定、バーの表示／非表示、表示モニターの選択（マルチディスプレイ）、Windows 起動時に自動起動、位置のリセット、ログフォルダーを開く、終了。
 - **外観と操作**：ダーク／ライトのタスクバーに自動対応。マウスを乗せるとデバイス名と残量を表示。バーはドラッグで移動でき、位置を記憶します。ダブルクリックで即時更新。
 - **完全ローカル動作**：通信・データ収集・アップロードは一切行いません。
 
 ### ダウンロードとインストール
-1. [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) ページで最新の `ChongManLeMa-v1.1.0.exe` をダウンロードします（GitHub のリリース添付は ASCII ファイル名のみ対応のため、ダウンロード後に `充满了吗.exe` へ名前を変更しても同じように動作します）。
+1. [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) ページで最新の `ChongManLeMa-v1.1.1.exe` をダウンロードします（GitHub のリリース添付は ASCII ファイル名のみ対応のため、ダウンロード後に `充满了吗.exe` へ名前を変更しても同じように動作します）。
 2. ダブルクリックで実行するだけ。インストール不要、管理者権限も不要です。
 3. 初回起動時に「Windows 起動時に自動起動」が有効になります。トレイメニューからいつでもオフにできます。
 
@@ -219,14 +219,14 @@ python app.py          # ソースから実行（開発モードでは自動起�
 - **기기 아이콘**: 마우스·키보드·헤드폰을 자동으로 구분하고, 알 수 없는 기기는 일반 Bluetooth 아이콘을 사용합니다.
 - **자동 감지**: 기기가 연결/해제되면 자동으로 나타나고 사라집니다. 연결된 기기만 읽으며, 연결되지 않은 기기에 접속을 시도하지 않습니다.
 - **저전압 알림**: 기기별로 여러 기준값을 설정할 수 있습니다(예: `40,25,10`). 설정하지 않은 기기는 기본값으로 20% / 10% / 5% 미만일 때 알림을 보냅니다. 같은 기준값은 한 번만 알리고, 충전으로 잔량이 회복되면 다시 동작합니다. 실행 시 이미 잔량이 낮으면 한 번 알려 줍니다.
-- **충전 상태**: Logitech HID++를 지원하는 Bluetooth 기기(MX Master 3S 등)는 충전 중이거나 완충 시 잔량 앞에 ⚡ 표시가 붙고, 툴팁과 트레이 툴팁에 "충전 중"/"충전 완료"가 표시됩니다. 표준 배터리 잔량만 제공하는 기기(Kzzi K98 V2 등)는 잔량만 표시됩니다.
+- **충전 상태**: Logitech HID++를 지원하는 Bluetooth 기기(MX Master 3S 등)는 충전 중일 때 잔량 앞에 ⚡ 표시가 붙고, 툴팁과 트레이 툴팁에 "충전 중"이 표시됩니다(연속 2회 새로고침에서 확인 후 표시, 케이블을 뽑으면 즉시 사라지고 완충 후에는 표시되지 않음). 표준 배터리 잔량만 제공하는 기기(Kzzi K98 V2 등)는 잔량만 표시됩니다.
 - **알림 카드**: 작업 표시줄 위에 표시되며 포커스를 빼앗지 않고, 12초 후 자동으로 사라지며 클릭해도 닫힙니다. Windows 시스템 알림이 꺼져 있어도 표시됩니다.
 - **트레이 메뉴**: 지금 새로고침, 배터리 알림 설정, 바 표시/숨기기, 표시 위치(다중 모니터), Windows 시작 시 자동 실행, 위치 초기화, 로그 폴더 열기, 종료.
 - **외관 및 조작**: 어두운/밝은 작업 표시줄에 자동 적응. 마우스를 올리면 전체 기기 이름과 잔량을 표시. 바를 드래그해 이동할 수 있고 위치를 기억합니다. 더블클릭하면 즉시 새로고침.
 - **완전 로컬 실행**: 네트워크 연결, 수집, 업로드가 전혀 없습니다.
 
 ### 다운로드 및 설치
-1. [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) 페이지에서 최신 `ChongManLeMa-v1.1.0.exe`를 다운로드합니다(GitHub 릴리스 첨부는 ASCII 파일 이름만 지원하므로, 다운로드 후 `充满了吗.exe`로 이름을 바꿔도 동일하게 동작합니다).
+1. [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) 페이지에서 최신 `ChongManLeMa-v1.1.1.exe`를 다운로드합니다(GitHub 릴리스 첨부는 ASCII 파일 이름만 지원하므로, 다운로드 후 `充满了吗.exe`로 이름을 바꿔도 동일하게 동작합니다).
 2. 더블클릭하면 바로 실행됩니다. 설치나 관리자 권한이 필요 없습니다.
 3. 첫 실행 시 "Windows 시작 시 자동 실행"이 기본으로 켜지며, 트레이 메뉴에서 언제든 끌 수 있습니다.
 
@@ -266,14 +266,14 @@ python app.py          # 소스에서 실행 (개발 모드에서는 자동 실�
 - **Icônes d'appareil** : souris, clavier et casque reconnus automatiquement ; les appareils inconnus utilisent une icône Bluetooth générique.
 - **Détection automatique** : les appareils apparaissent/disparaissent à la connexion/déconnexion ; seuls les appareils connectés sont lus, les appareils déconnectés ne sont jamais réveillés.
 - **Alertes de batterie faible** : définissez plusieurs seuils par appareil (ex. `40,25,10`) ; les appareils sans seuil utilisent 20 % / 10 % / 5 % par défaut. Chaque seuil ne déclenche qu'une alerte et se réarme après recharge ; si l'application démarre avec une batterie déjà faible, elle alerte une fois.
-- **État de charge** : les appareils Bluetooth Logitech HID++ (ex. MX Master 3S) affichent un éclair ⚡ avant le pourcentage lorsqu'ils chargent ou sont chargés, avec « En charge » / « Chargé » dans l'infobulle et celle de la zone de notification ; les appareils qui n'exposent que le niveau standard (ex. Kzzi K98 V2) affichent uniquement le pourcentage.
+- **État de charge** : les appareils Bluetooth Logitech HID++ (ex. MX Master 3S) affichent un éclair ⚡ avant le pourcentage pendant la charge, avec « En charge » dans l'infobulle et celle de la zone de notification (confirmé sur deux actualisations consécutives ; effacé dès le débranchement ; masqué une fois chargé) ; les appareils qui n'exposent que le niveau standard (ex. Kzzi K98 V2) affichent uniquement le pourcentage.
 - **Carte d'alerte** : s'affiche au-dessus de la barre des tâches, reste au premier plan sans voler le focus, se ferme après 12 secondes ou d'un clic ; fonctionne même si les notifications Windows sont désactivées ou en mode Ne pas déranger.
 - **Menu de la zone de notification** : actualiser, paramètres d'alerte, afficher/masquer la barre, choisir l'écran (multi-moniteurs), démarrer avec Windows, réinitialiser la position, ouvrir le dossier des journaux, quitter.
 - **Interface** : s'adapte aux barres des tâches claires/sombres ; survolez pour voir le nom complet des appareils ; la barre se déplace par glisser-déposer et mémorise sa position ; double-clic pour actualiser.
 - **Confidentialité** : fonctionne entièrement en local — aucune requête réseau, aucune télémétrie, aucune donnée collectée ni envoyée.
 
 ### Téléchargement et installation
-1. Ouvrez [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) et téléchargez le dernier `ChongManLeMa-v1.1.0.exe` (les pièces jointes GitHub n'acceptent que des noms ASCII ; vous pouvez le renommer en `充满了吗.exe` après téléchargement, cela fonctionne à l'identique).
+1. Ouvrez [Releases](https://github.com/UbearILie/chongmanlema/releases/latest) et téléchargez le dernier `ChongManLeMa-v1.1.1.exe` (les pièces jointes GitHub n'acceptent que des noms ASCII ; vous pouvez le renommer en `充满了吗.exe` après téléchargement, cela fonctionne à l'identique).
 2. Double-cliquez pour l'exécuter. Aucune installation ni droit administrateur requis.
 3. « Démarrer avec Windows » est activé par défaut au premier lancement ; désactivez-le à tout moment depuis le menu de la zone de notification.
 

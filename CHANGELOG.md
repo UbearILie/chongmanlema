@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v1.1.1 — 2026-12-22
+
+### 中文
+- 修复鼠标未充电却偶发显示「已充满/充电中」的误报：现在只有连续两次刷新（约 30 秒间隔）都读到「充电中」状态才显示 ⚡ 和「充电中」，读到放电或 FULL 立即取消；不再把状态字节 `3`（FULL）显示为「已充满」，只有真正在充电时才显示充电标记。
+
+### English
+- Fixed false “Charging / Fully charged” indicators when the mouse was not charging: the ⚡ bolt and “Charging” tooltip now require two consecutive charging readings (~30 s apart), are cleared immediately on discharging/full, and status byte `3` (FULL) is no longer shown as “Fully charged” — the indicator appears only while actually charging.
+
 ## v1.1.0 — 2026-12-21
 
 ### 中文
