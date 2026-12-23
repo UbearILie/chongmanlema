@@ -1,7 +1,7 @@
 """应用版本信息（发新版时同步修改 version_info.txt 与 README 的下载说明）。"""
 APP_NAME = "充满了吗"
 APP_ID = "BtBatteryTray"
-APP_VERSION = "1.1.1"
+APP_VERSION = "1.2.0"
 APP_AUTHOR = "UbearILie"
 APP_REPO_URL = "https://github.com/UbearILie/chongmanlema"
 APP_RELEASES_URL = "https://github.com/UbearILie/chongmanlema/releases/latest"

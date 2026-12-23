@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v1.2.0 — 2026-12-23
+
+### 中文
+- 无硬件充电标志的键鼠（如 Kzzi K98 V2）新增「充电中（推断）」显示：检测到电量比上一轮上升时，在百分比前显示 ⚡ 并在悬停/托盘提示标注「充电中（推断）」，保持 15 分钟；电量下降（如拔线后回落）或超时后立即取消。罗技 HID++ 设备仍使用硬件状态字节，不受影响。
+
+### English
+- For mice/keyboards without a hardware charging flag (e.g. Kzzi K98 V2), added “Charging (inferred)”: when the battery percentage rises compared with the previous poll, a ⚡ bolt is shown with “Charging (inferred)” in the hover/tray tooltip for 15 minutes; it is cleared immediately when the battery drops (e.g. after unplugging) or when the window expires. Logitech HID++ devices still use the hardware status byte.
+
 ## v1.1.1 — 2026-12-22
 
 ### 中文

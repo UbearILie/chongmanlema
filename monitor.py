@@ -323,6 +323,30 @@ _HIDPP_CHARGE_STATE = {
 # 每个设备最近一次（稳定后的）充电显示状态：{addr: {"pending": int, "stable": "charging"|None}}
 _CHARGE_STATE_CACHE = {}
 
+# 无硬件充电标志的设备（如 Kzzi 键盘）用「电量上升」推断充电中：
+# 检测到电量比上次升高后保持显示一段时间，电量下降或超时后取消。
+INFERRED_CHARGE_HOLD_SECONDS = 15 * 60
+_LAST_BATTERY = {}
+_INFERRED_CHARGE_UNTIL = {}
+
+
+def _infer_charge_state(addr, battery, now=None):
+    """电量上升 → 推断为充电中（返回 charging_inferred），否则返回 None。"""
+    now = time.time() if now is None else now
+    prev = _LAST_BATTERY.get(addr)
+    if prev is not None:
+        if battery > prev:
+            _INFERRED_CHARGE_UNTIL[addr] = now + INFERRED_CHARGE_HOLD_SECONDS
+        elif battery < prev:
+            _INFERRED_CHARGE_UNTIL.pop(addr, None)
+    _LAST_BATTERY[addr] = battery
+    until = _INFERRED_CHARGE_UNTIL.get(addr)
+    if until:
+        if now < until:
+            return "charging_inferred"
+        _INFERRED_CHARGE_UNTIL.pop(addr, None)
+    return None
+
 
 def _smooth_charge_state(addr, raw_state):
     """把原始状态字节转成 UI 显示状态。
@@ -504,13 +528,17 @@ def fetch_status(thresholds=None, overrides=None):
             source = "gatt"
         if battery is None:
             source = ""
+        dtype = classify_device(d["name"], overrides)
         charge_state = None
+        has_hw_charge = False
         if d["transport"] == "ble" and logitech_paths:
             path = logitech_paths.get(addr)
             if path is not None:
+                has_hw_charge = True
                 raw_charge = read_logitech_charge_state(path)
                 charge_state = _smooth_charge_state(addr, raw_charge)
-        dtype = classify_device(d["name"], overrides)
+        if not has_hw_charge and charge_state is None and dtype in ("mouse", "keyboard") and battery is not None:
+            charge_state = _infer_charge_state(addr, battery)
         devices.append(
             {
                 "name": d["name"] or addr,

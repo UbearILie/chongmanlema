@@ -282,7 +282,8 @@ class BatteryBar:
                 c.create_image(x, h // 2, image=photo, anchor="w")
                 x += icon_sz + item_gap
                 charge_state = dev.get("charge_state")
-                if charge_state == "charging":
+                is_charging = charge_state in ("charging", "charging_inferred")
+                if is_charging:
                     bolt = icons.draw_bolt(pal["charge"], bolt_sz)
                     bolt_photo = ImageTk.PhotoImage(bolt)
                     self._images.append(bolt_photo)
@@ -292,7 +293,12 @@ class BatteryBar:
                 c.create_text(x, h // 2, text=label, fill=color, font=self._font, anchor="w")
                 x += self._font.measure(label) + gap
                 type_label = monitor.TYPE_LABELS.get(dev["type"], "蓝牙设备")
-                suffix = " · 充电中" if charge_state == "charging" else ""
+                if charge_state == "charging":
+                    suffix = " · 充电中"
+                elif charge_state == "charging_inferred":
+                    suffix = " · 充电中（推断）"
+                else:
+                    suffix = ""
                 lines.append(f'{type_label}  {dev["name"]}   {label}{suffix}')
             x -= gap
         width = x + pad_x
